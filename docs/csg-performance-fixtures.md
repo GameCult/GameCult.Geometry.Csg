@@ -57,33 +57,6 @@ or:
 .\tools\run_csg_perf.ps1 -ReferenceCommand "path\to\reference-perf.exe"
 ```
 
-To run the native RealtimeCSG C++ plugin directly through the public P/Invoke
-surface mirrored by its managed Unity library:
-
-```powershell
-.\tools\run_csg_perf.ps1 -UseRealtimeCsgCpp
-```
-
-To test the native bridge without running the full timing suite:
-
-```powershell
-.\tools\run_realtimecsg_cpp_perf.ps1 -OutputPath .\experiments\generated\realtimecsg-cpp-health-latest.jsonl -Health
-```
-
-That path builds `tools/realtimecsg_native_bridge`, copies
-`RealtimeCSG[1_559].dll` beside the bridge executable, calls only exported
-functions already declared by the plugin's managed P/Invoke layer, and writes
-native timing records to `experiments/generated/realtimecsg-cpp-perf-latest.jsonl`.
-It fails closed if the native plugin emits no mesh descriptions; zero-geometry
-timings are poison, not data.
-
-Current direct-DLL status: the bridge successfully loads the native plugin,
-creates brush meshes, brushes, and trees, verifies bounds, outlines, raycasts,
-and now extracts generated mesh descriptions. The fragile part was construction
-discipline: build child nodes before the tree, insert them through the public
-Foundation range-insert path, and avoid eagerly setting default brush operation
-or flag state.
-
 The reference executable must emit JSONL with the same scenario names. Until
 that harness exists, the script appends a `kernel=reference,status=missing`
 record instead of faking a comparison. Sad, but hygienic.
@@ -91,8 +64,7 @@ record instead of faking a comparison. Sad, but hygienic.
 The public `LogicalError/Realtime-CSG-demo` source still exposes the relevant
 algorithmic surface: half-edge control meshes, polygon bounds, visible flags,
 inside/outside/aligned/reverse-aligned categories, crossing polygon splits, and
-logical routing tables. Use it as readable doctrine. Use the native bridge as
-the performance target.
+logical routing tables. Use it as readable doctrine.
 
 CultGeometry CSG reports the first demand-frontier counters. These are not yet a
 new kernel path; they expose the ordered brush stream as affected source/operator
@@ -147,7 +119,7 @@ checkpoint path.
 
 ## Latest Local Baseline
 
-Captured on 2026-05-07 with `.\tools\run_csg_perf.ps1 -UseRealtimeCsgCpp`:
+Captured on 2026-05-07 (historical baseline before the native bridge was retired):
 
 This baseline predates the `candidate_pairs`/`rejected_pairs` fields. New
 fixture runs include them; keep the old block until a fresh C++ comparison is

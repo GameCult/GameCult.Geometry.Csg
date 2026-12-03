@@ -10,6 +10,7 @@ Measured at truck commit `88ed005249e5e3a6b07f62425399435905cd3ab6` (master, 202
 Tags: [V] measured or read this pass; [S] stated by the repo's own docs only; [M] marketing claim.
 Logs: `eyes-truck\jobs\job1.log` (truck's own tests), `job2.log` (first harness run, tol 0.05), `job4.log` (harness: 35 cases x tol 0.05/0.01/0.2, OCCT checks, truck reading OCCT STEP), `job5.log` (licences, wasm, determinism), `job6.log` (STEP entity census, case-25 stage timing, tolerance sweep). `jobs\analyze.py` digests job4.
 Harness (mine, not truck's): `eyes-truck\harness\` = local git repo (`src\main.rs`, `check.py`, `cases.json` copied unchanged from the Aetheris harness, `job.sh`, `job5.sh`, `job6.sh`); depends on truck by git rev 88ed0052. Built `--release`.
+Note: the raw probe harness (`harness/`) was retired from git while preserving all measured findings below.
 
 ## Q1 Shape
 

@@ -1,7 +1,6 @@
 param(
     [string]$OutputPath = ".\experiments\generated\csg-perf-latest.jsonl",
-    [string]$ReferenceCommand = $env:GAMECULT_GEOMETRY_CSG_REFERENCE_PERF,
-    [switch]$UseRealtimeCsgCpp
+    [string]$ReferenceCommand = $env:GAMECULT_GEOMETRY_CSG_REFERENCE_PERF
 )
 
 $ErrorActionPreference = "Stop"
@@ -28,14 +27,7 @@ try {
         throw "CultGeometry CSG perf fixture failed with exit code $LASTEXITCODE"
     }
 
-    if ($UseRealtimeCsgCpp) {
-        $nativeOutput = ".\experiments\generated\realtimecsg-cpp-perf-latest.jsonl"
-        & (Join-Path $root ".\tools\run_realtimecsg_cpp_perf.ps1") -OutputPath $nativeOutput | Out-Host
-        if ($LASTEXITCODE -ne 0) {
-            throw "RealtimeCSG C++ perf fixture failed with exit code $LASTEXITCODE"
-        }
-        Get-Content -Path $nativeOutput | Add-Content -Path $resolvedOutput -Encoding utf8
-    } elseif ($ReferenceCommand) {
+    if ($ReferenceCommand) {
         $referenceOutput = & cmd /c $ReferenceCommand
         foreach ($line in $referenceOutput) {
             Add-Content -Path $resolvedOutput -Value $line -Encoding utf8
